@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://pcbuildplanner.pages.dev/sitemap.xml

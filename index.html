@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PC Build Planner · Will these parts work together?</title>
+<meta name="description" content="Pick a CPU, graphics card, motherboard chipset, memory and power supply. See whether they fit, how much power they draw, and what they cost at launch.">
+<meta name="theme-color" content="#121110">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23c2410c'/%3E%3Crect x='9' y='9' width='14' height='14' rx='2' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3Cpath d='M13 5v4M19 5v4M13 23v4M19 23v4M5 13h4M5 19h4M23 13h4M23 19h4' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="pcb.css">
+<script>try{var t=JSON.parse(localStorage.getItem('pcb-theme'));if(t!==null)t?document.documentElement.dataset.theme=t:document.documentElement.removeAttribute('data-theme')}catch(e){}</script>
+
+<meta name="google-site-verification" content="sSi2f7Q5ibkAN6V8vivxAe12Q7HSXTqWCLjLWDczuaM">
+<link rel="canonical" href="https://pcbuildplanner.pages.dev/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PC Build Planner">
+<meta property="og:title" content="PC Build Planner · Will these parts work together?">
+<meta property="og:description" content="Pick a CPU, graphics card, motherboard chipset, memory and power supply. See whether they fit, how much power they draw, and what they cost at launch.">
+<meta property="og:url" content="https://pcbuildplanner.pages.dev/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PC Build Planner · Will these parts work together?">
+<meta name="twitter:description" content="Pick a CPU, graphics card, motherboard chipset, memory and power supply. See whether they fit, how much power they draw, and what they cost at launch.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PC Build Planner","url":"https://pcbuildplanner.pages.dev/","description":"Pick a CPU, graphics card, motherboard chipset, memory and power supply. See whether they fit, how much power they draw, and what they cost at launch.","applicationCategory":"UtilityApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="hdr"><div class="wrap hdr-in">
+  <div class="hdr-brand">
+    <a class="logo" href="#top" aria-label="PC Build Planner home"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#c2410c"/><rect x="9" y="9" width="14" height="14" rx="2" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M13 5v4M19 5v4M13 23v4M19 23v4M5 13h4M5 19h4M23 13h4M23 19h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span>PC Build Planner</span></a>
+    <span class="hdr-date" id="hdrDate"></span>
+  </div>
+  <nav class="tabs" aria-label="Sections"><a class="tab" href="#top" aria-current="page">Build</a><a class="tab" href="#parts">Parts</a><a class="tab" href="#compare">Compare</a><a class="tab" href="#how">How it works</a></nav>
+  <div class="hdr-tools">
+    <button class="btn btn--sm btn--secondary" type="button" id="copyLink"><span>Copy link</span></button>
+    <button class="icon-btn" type="button" id="themeBtn" aria-label="Switch theme"></button>
+  </div>
+</div></header>
+
+<main id="main">
+  <section class="hero wrap" id="top">
+    <h1 class="t-display">Will these parts work together?</h1>
+    <form class="pcb-form panel" id="formA" aria-label="Your build" autocomplete="off"></form>
+    <p class="hint small muted">23 desktop CPUs and 24 graphics cards from AMD, Intel and NVIDIA, with launch prices.
+      <span class="hint-links"><button type="button" class="req-link" id="rand">Try a random build</button></span></p>
+  </section>
+
+  <section class="wrap pcb-result">
+    <article class="sc sc--h pcb-main" aria-live="polite">
+      <div class="sc-slot sc-slot--date"><span class="sd-m">Launch price, CPU + card</span><span class="sd-d" id="rBig"></span><span class="sd-e" id="rSub"></span></div>
+      <div class="sc-body">
+        <h2 class="sc-line" id="rLine"></h2>
+        <ul class="pcb-issues" id="rIssues"></ul>
+        <div class="sc-meta" id="rMeta"></div>
+        <div class="btn-row"><button class="btn btn--sm" type="button" id="saveImg">Save as image</button><button class="btn btn--secondary btn--sm" type="button" id="copyLink2">Copy link</button></div>
+      </div>
+    </article>
+  </section>
+
+  <section class="wrap home-sec" id="parts">
+    <div class="sec-head"><div><h2 class="t-h3">What you picked</h2><p class="small muted">Launch specs as announced by AMD, Intel and NVIDIA.</p></div></div>
+    <div class="pcb-cols" id="specs"></div>
+  </section>
+
+  <section class="wrap home-sec" id="compare">
+    <div class="sec-head"><div><h2 class="t-h3">Compare with another build</h2><p class="small muted">Change any part below to see the two builds side by side.</p></div></div>
+    <form class="pcb-form panel" id="formB" aria-label="Second build" autocomplete="off"></form>
+    <div class="panel pcb-table-wrap"><table class="pcb-table" id="cmp"></table></div>
+  </section>
+
+  <section class="section home-make" id="how"><div class="wrap make">
+    <div>
+      <h2 class="t-h2">How it works</h2>
+      <p class="lede">Every part is checked against the others: socket, memory, chipset, power and size. Nothing is guessed. Where a maker hasn't published a figure, the page says so.</p>
+      <ul class="perk-mini">
+        <li><span>✓</span><span><b>Socket and memory.</b> The chipset list follows the CPU's socket. AM5 and LGA1851 take DDR5, AM4 takes DDR4, and LGA1700 boards come in either.</span></li>
+        <li><span>✓</span><span><b>Overclocking.</b> Boards such as B760, B860, B840 and A620 can't overclock the CPU. Unlocked CPUs on them are flagged.</span></li>
+        <li><span>✓</span><span><b>Power.</b> Peak draw is the CPU's limit (Intel's maximum turbo power, or AMD's socket limit of 1.35 × TDP), plus the graphics card's board power, plus 75 W for the rest of the system. The recommended supply keeps that at 80% load or less, and never goes below the card maker's own advice.</span></li>
+        <li><span>✓</span><span><b>Size.</b> Lengths are for the maker's own reference card. Partner cards are often longer, so check the exact model.</span></li>
+        <li><span>✓</span><span><b>Prices.</b> US launch prices (MSRP) only. Today's prices may be higher or lower. Motherboard, memory, storage, case and cooling aren't included.</span></li>
+      </ul>
+    </div>
+    <article class="sc"><div class="sc-slot sc-slot--date"><span class="sd-m">Hungriest card here</span><span class="sd-d" id="topW"></span><span class="sd-e" id="topN"></span></div>
+      <div class="sc-body"><h3 class="sc-line" id="topLine"></h3><div class="sc-meta"><span>Source: NVIDIA, AMD and Intel launch specs</span></div></div></article>
+  </div></section>
+</main>
+
+<footer class="ftr"><div class="wrap">
+  <nav class="f-nav" aria-label="Footer"><a href="#top">Build</a><a href="#parts">Parts</a><a href="#compare">Compare</a><a href="#how">How it works</a></nav>
+  <div class="f-row"><p class="f-meta">Launch specs and US launch prices. Power figures are estimates for planning, not measurements. Nothing you pick leaves your browser.</p>
+    <button class="rtx" type="button" id="rtxBtn">Made by RTX Studios</button></div>
+</div></footer>
+
+<div class="modal" id="studio" hidden><div class="modal-bg" data-close></div>
+  <div class="modal-card studio-card" role="dialog" aria-modal="true" aria-labelledby="studioT" tabindex="-1">
+    <button class="m-close icon-btn" type="button" data-close aria-label="Close">✕</button>
+    <div class="studio-top"><img class="avatar" id="avatar" src="profile.jpg" alt="RTX Studios profile picture" width="112" height="112"><div><p class="caps">Designer and developer</p><h2 class="h1" id="studioT">RTX Studios</h2></div></div>
+    <div class="studio-body">
+      <div><h3 class="h3">About me</h3><p class="muted" style="margin-top:var(--s2)">I design and build small, fast web tools with a calm, editorial look: warm neutrals, sharp type and no clutter. Everything I make works on any screen, needs no sign-in, and is built to be clear at a glance.</p></div>
+      <div><h3 class="h3" style="margin-bottom:var(--s3)">Other sites I've designed</h3><div class="grid" style="gap:var(--s3)" id="sites"></div></div>
+    </div>
+  </div></div>
+<div class="toasts" role="status" aria-live="polite" id="toasts"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
